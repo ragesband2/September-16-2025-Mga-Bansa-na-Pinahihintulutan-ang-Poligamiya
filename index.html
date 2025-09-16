@@ -1,0 +1,622 @@
+<!DOCTYPE html>
+<html lang="tl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mga Bansa na Pinahihintulutan ang Poligamiya</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Arial', sans-serif;
+        }
+
+        body {
+            background-color: #f5f5f5;
+            color: #333;
+            line-height: 1.6;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        header {
+            text-align: center;
+            padding: 30px 0;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border-radius: 10px;
+            margin-bottom: 30px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+        }
+
+        h1 {
+            font-size: 2.5em;
+            margin-bottom: 10px;
+        }
+
+        .subtitle {
+            font-size: 1.2em;
+            opacity: 0.9;
+        }
+
+        .search-container {
+            display: flex;
+            justify-content: center;
+            margin-bottom: 30px;
+        }
+
+        .search-input {
+            width: 300px;
+            padding: 12px 20px;
+            border: none;
+            border-radius: 25px;
+            outline: none;
+            font-size: 16px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+
+        .filter-buttons {
+            display: flex;
+            justify-content: center;
+            gap: 10px;
+            margin-bottom: 30px;
+        }
+
+        .filter-btn {
+            padding: 10px 20px;
+            border: none;
+            border-radius: 20px;
+            background: #667eea;
+            color: white;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .filter-btn:hover, .filter-btn.active {
+            background: #5a67d8;
+            transform: translateY(-2px);
+        }
+
+        .table-container {
+            overflow-x: auto;
+            border-radius: 10px;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.1);
+            background: white;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        th, td {
+            padding: 15px;
+            text-align: left;
+            border-bottom: 1px solid #eee;
+        }
+
+        th {
+            background: #667eea;
+            color: white;
+            position: sticky;
+            top: 0;
+        }
+
+        tr:hover {
+            background-color: #f9f9f9;
+        }
+
+        .country-row {
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .country-row:hover {
+            background-color: #f0f4ff;
+        }
+
+        .country-name {
+            font-weight: bold;
+            color: #333;
+        }
+
+        .category {
+            background: #e2e8f0;
+            padding: 5px 10px;
+            border-radius: 15px;
+            font-size: 0.85em;
+            display: inline-block;
+        }
+
+        .muslim-category {
+            background: #fed7d7;
+            color: #c53030;
+        }
+
+        .other-category {
+            background: #bee3f8;
+            color: #2b6cb0;
+        }
+
+        .notes {
+            font-style: italic;
+            color: #666;
+            font-size: 0.9em;
+        }
+
+        .image-container {
+            display: none;
+            margin-top: 15px;
+            text-align: center;
+        }
+
+        .country-image {
+            width: 150px;
+            height: 100px;
+            object-fit: cover;
+            border-radius: 8px;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+            transition: all 0.3s ease;
+        }
+
+        .glow-effect {
+            animation: glow 2s infinite alternate;
+        }
+
+        @keyframes glow {
+            from { filter: saturate(1) brightness(1); }
+            to { filter: saturate(1.5) brightness(1.2) drop-shadow(0 0 10px rgba(255,255,255,0.8)); }
+        }
+
+        .color-change {
+            animation: colorShift 2s infinite alternate;
+        }
+
+        @keyframes colorShift {
+            0% { color: #333; }
+            25% { color: #e53e3e; }
+            50% { color: #38a169; }
+            75% { color: #3182ce; }
+            100% { color: #805ad5; }
+        }
+
+        .voice-indicator {
+            display: inline-block;
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+            background: #38a169;
+            margin-left: 10px;
+            animation: pulse 1.5s infinite;
+        }
+
+        @keyframes pulse {
+            0% { opacity: 1; }
+            50% { opacity: 0.5; }
+            100% { opacity: 1; }
+        }
+
+        footer {
+            text-align: center;
+            padding: 30px 0;
+            margin-top: 40px;
+            color: #666;
+            font-size: 0.9em;
+        }
+
+        @media (max-width: 768px) {
+            .search-input {
+                width: 250px;
+            }
+            
+            th, td {
+                padding: 10px 8px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>Mga Bansa na Pinahihintulutan ang Poligamiya</h1>
+            <p class="subtitle">Listahan ng mga bansa kung saan legal na pinahihintulutan ang poligamiya (maramihang asawa)</p>
+        </header>
+
+        <div class="search-container">
+            <input type="text" id="searchInput" class="search-input" placeholder="Maghanap ng bansa...">
+        </div>
+
+        <div class="filter-buttons">
+            <button class="filter-btn active" data-filter="all">Lahat</button>
+            <button class="filter-btn" data-filter="muslim">Muslim-Majority</button>
+            <button class="filter-btn" data-filter="other">Iba Pang Bansa</button>
+        </div>
+
+        <div class="table-container">
+            <table>
+                <thead>
+                    <tr>
+                        <th>Bansa</th>
+                        <th>Kategorya</th>
+                        <th>Tala</th>
+                    </tr>
+                </thead>
+                <tbody id="countriesTable">
+                    <!-- Muslim-Majority Countries -->
+                    <tr class="country-row" data-country="Afghanistan" data-category="muslim">
+                        <td><span class="country-name">Afghanistan</span></td>
+                        <td><span class="category muslim-category">Muslim-Majority</span></td>
+                        <td><span class="notes">Pinahihintulutan sa ilalim ng Sharia Law</span></td>
+                    </tr>
+                    <tr class="country-row" data-country="Algeria" data-category="muslim">
+                        <td><span class="country-name">Algeria</span></td>
+                        <td><span class="category muslim-category">Muslim-Majority</span></td>
+                        <td><span class="notes">Pinahihintulutan sa ilalim ng Sharia Law</span></td>
+                    </tr>
+                    <tr class="country-row" data-country="Bahrain" data-category="muslim">
+                        <td><span class="country-name">Bahrain</span></td>
+                        <td><span class="category muslim-category">Muslim-Majority</span></td>
+                        <td><span class="notes">Pinahihintulutan sa ilalim ng Sharia Law</span></td>
+                    </tr>
+                    <tr class="country-row" data-country="Bangladesh" data-category="muslim">
+                        <td><span class="country-name">Bangladesh</span></td>
+                        <td><span class="category muslim-category">Muslim-Majority</span></td>
+                        <td><span class="notes">Pinahihintulutan sa ilalim ng Sharia Law</span></td>
+                    </tr>
+                    <tr class="country-row" data-country="Brunei" data-category="muslim">
+                        <td><span class="country-name">Brunei</span></td>
+                        <td><span class="category muslim-category">Muslim-Majority</span></td>
+                        <td><span class="notes">Pinahihintulutan sa ilalim ng Sharia Law</span></td>
+                    </tr>
+                    <tr class="country-row" data-country="Cameroon" data-category="muslim">
+                        <td><span class="country-name">Cameroon</span></td>
+                        <td><span class="category muslim-category">Muslim-Majority</span></td>
+                        <td><span class="notes">Partikular na sa Hilagang bahagi</span></td>
+                    </tr>
+                    <tr class="country-row" data-country="Chad" data-category="muslim">
+                        <td><span class="country-name">Chad</span></td>
+                        <td><span class="category muslim-category">Muslim-Majority</span></td>
+                        <td><span class="notes">Pinahihintulutan sa ilalim ng Sharia Law</span></td>
+                    </tr>
+                    <tr class="country-row" data-country="Comoros" data-category="muslim">
+                        <td><span class="country-name">Comoros</span></td>
+                        <td><span class="category muslim-category">Muslim-Majority</span></td>
+                        <td><span class="notes">Pinahihintulutan sa ilalim ng Sharia Law</span></td>
+                    </tr>
+                    <tr class="country-row" data-country="Djibouti" data-category="muslim">
+                        <td><span class="country-name">Djibouti</span></td>
+                        <td><span class="category muslim-category">Muslim-Majority</span></td>
+                        <td><span class="notes">Pinahihintulutan sa ilalim ng Sharia Law</span></td>
+                    </tr>
+                    <tr class="country-row" data-country="Egypt" data-category="muslim">
+                        <td><span class="country-name">Egypt</span></td>
+                        <td><span class="category muslim-category">Muslim-Majority</span></td>
+                        <td><span class="notes">Pinahihintulutan lamang sa ilalim ng Islamic law para sa Muslim</span></td>
+                    </tr>
+                    <tr class="country-row" data-country="Gambia" data-category="muslim">
+                        <td><span class="country-name">Gambia</span></td>
+                        <td><span class="category muslim-category">Muslim-Majority</span></td>
+                        <td><span class="notes">Pinahihintulutan sa ilalim ng Sharia Law</span></td>
+                    </tr>
+                    <tr class="country-row" data-country="Guinea" data-category="muslim">
+                        <td><span class="country-name">Guinea</span></td>
+                        <td><span class="category muslim-category">Muslim-Majority</span></td>
+                        <td><span class="notes">Pinahihintulutan sa ilalim ng Sharia Law</span></td>
+                    </tr>
+                    <tr class="country-row" data-country="Iran" data-category="muslim">
+                        <td><span class="country-name">Iran</span></td>
+                        <td><span class="category muslim-category">Muslim-Majority</span></td>
+                        <td><span class="notes">Pinahihintulutan sa ilalim ng Sharia Law</span></td>
+                    </tr>
+                    <tr class="country-row" data-country="Iraq" data-category="muslim">
+                        <td><span class="country-name">Iraq</span></td>
+                        <td><span class="category muslim-category">Muslim-Majority</span></td>
+                        <td><span class="notes">Pinahihintulutan sa ilalim ng Sharia Law</span></td>
+                    </tr>
+                    <tr class="country-row" data-country="Jordan" data-category="muslim">
+                        <td><span class="country-name">Jordan</span></td>
+                        <td><span class="category muslim-category">Muslim-Majority</span></td>
+                        <td><span class="notes">Pinahihintulutan sa ilalim ng Sharia Law</span></td>
+                    </tr>
+                    <tr class="country-row" data-country="Kenya" data-category="muslim">
+                        <td><span class="country-name">Kenya</span></td>
+                        <td><span class="category muslim-category">Muslim-Majority</span></td>
+                        <td><span class="notes">Pinahihintulutan sa ilalim ng customary law sa ilang tribo</span></td>
+                    </tr>
+                    <tr class="country-row" data-country="Kuwait" data-category="muslim">
+                        <td><span class="country-name">Kuwait</span></td>
+                        <td><span class="category muslim-category">Muslim-Majority</span></td>
+                        <td><span class="notes">Pinahihintulutan sa ilalim ng Sharia Law</span></td>
+                    </tr>
+                    <tr class="country-row" data-country="Lebanon" data-category="muslim">
+                        <td><span class="country-name">Lebanon</span></td>
+                        <td><span class="category muslim-category">Muslim-Majority</span></td>
+                        <td><span class="notes">Pinahihintulutan lamang sa ilalim ng Islamic law para sa Muslim</span></td>
+                    </tr>
+                    <tr class="country-row" data-country="Libya" data-category="muslim">
+                        <td><span class="country-name">Libya</span></td>
+                        <td><span class="category muslim-category">Muslim-Majority</span></td>
+                        <td><span class="notes">Pinahihintulutan sa ilalim ng Sharia Law</span></td>
+                    </tr>
+                    <tr class="country-row" data-country="Malaysia" data-category="muslim">
+                        <td><span class="country-name">Malaysia</span></td>
+                        <td><span class="category muslim-category">Muslim-Majority</span></td>
+                        <td><span class="notes">Pinahihintulutan sa ilalim ng Islamic family law para sa Muslim</span></td>
+                    </tr>
+                    <tr class="country-row" data-country="Maldives" data-category="muslim">
+                        <td><span class="country-name">Maldives</span></td>
+                        <td><span class="category muslim-category">Muslim-Majority</span></td>
+                        <td><span class="notes">Pinahihintulutan sa ilalim ng Sharia Law</span></td>
+                    </tr>
+                    <tr class="country-row" data-country="Mali" data-category="muslim">
+                        <td><span class="country-name">Mali</span></td>
+                        <td><span class="category muslim-category">Muslim-Majority</span></td>
+                        <td><span class="notes">Pinahihintulutan sa ilalim ng Sharia Law</span></td>
+                    </tr>
+                    <tr class="country-row" data-country="Morocco" data-category="muslim">
+                        <td><span class="country-name">Morocco</span></td>
+                        <td><span class="category muslim-category">Muslim-Majority</span></td>
+                        <td><span class="notes">Limitado sa ilalim ng Islamic law</span></td>
+                    </tr>
+                    <tr class="country-row" data-country="Niger" data-category="muslim">
+                        <td><span class="country-name">Niger</span></td>
+                        <td><span class="category muslim-category">Muslim-Majority</span></td>
+                        <td><span class="notes">Pinahihintulutan sa ilalim ng Sharia Law</span></td>
+                    </tr>
+                    <tr class="country-row" data-country="Nigeria" data-category="muslim">
+                        <td><span class="country-name">Nigeria</span></td>
+                        <td><span class="category muslim-category">Muslim-Majority</span></td>
+                        <td><span class="notes">Pinahihintulutan sa ilalim ng customary law sa ilang estado</span></td>
+                    </tr>
+                    <tr class="country-row" data-country="Oman" data-category="muslim">
+                        <td><span class="country-name">Oman</span></td>
+                        <td><span class="category muslim-category">Muslim-Majority</span></td>
+                        <td><span class="notes">Pinahihintulutan sa ilalim ng Sharia Law</span></td>
+                    </tr>
+                    <tr class="country-row" data-country="Pakistan" data-category="muslim">
+                        <td><span class="country-name">Pakistan</span></td>
+                        <td><span class="category muslim-category">Muslim-Majority</span></td>
+                        <td><span class="notes">Pinahihintulutan sa ilalim ng Islamic law para sa Muslim</span></td>
+                    </tr>
+                    <tr class="country-row" data-country="Qatar" data-category="muslim">
+                        <td><span class="country-name">Qatar</span></td>
+                        <td><span class="category muslim-category">Muslim-Majority</span></td>
+                        <td><span class="notes">Pinahihintulutan sa ilalim ng Sharia Law</span></td>
+                    </tr>
+                    <tr class="country-row" data-country="Saudi Arabia" data-category="muslim">
+                        <td><span class="country-name">Saudi Arabia</span></td>
+                        <td><span class="category muslim-category">Muslim-Majority</span></td>
+                        <td><span class="notes">Pinahihintulutan sa ilalim ng Sharia Law</span></td>
+                    </tr>
+                    <tr class="country-row" data-country="Senegal" data-category="muslim">
+                        <td><span class="country-name">Senegal</span></td>
+                        <td><span class="category muslim-category">Muslim-Majority</span></td>
+                        <td><span class="notes">Pinahihintulutan sa ilalim ng Sharia Law</span></td>
+                    </tr>
+                    <tr class="country-row" data-country="Somalia" data-category="muslim">
+                        <td><span class="country-name">Somalia</span></td>
+                        <td><span class="category muslim-category">Muslim-Majority</span></td>
+                        <td><span class="notes">Pinahihintulutan sa ilalim ng Sharia Law</span></td>
+                    </tr>
+                    <tr class="country-row" data-country="Sudan" data-category="muslim">
+                        <td><span class="country-name">Sudan</span></td>
+                        <td><span class="category muslim-category">Muslim-Majority</span></td>
+                        <td><span class="notes">Pinahihintulutan sa ilalim ng Sharia Law</span></td>
+                    </tr>
+                    <tr class="country-row" data-country="Syria" data-category="muslim">
+                        <td><span class="country-name">Syria</span></td>
+                        <td><span class="category muslim-category">Muslim-Majority</span></td>
+                        <td><span class="notes">Pinahihintulutan lamang sa ilalim ng Islamic law para sa Muslim</span></td>
+                    </tr>
+                    <tr class="country-row" data-country="Tanzania" data-category="muslim">
+                        <td><span class="country-name">Tanzania</span></td>
+                        <td><span class="category muslim-category">Muslim-Majority</span></td>
+                        <td><span class="notes">Pinahihintulutan sa ilalim ng customary law sa ilang tribo</span></td>
+                    </tr>
+                    <tr class="country-row" data-country="Togo" data-category="muslim">
+                        <td><span class="country-name">Togo</span></td>
+                        <td><span class="category muslim-category">Muslim-Majority</span></td>
+                        <td><span class="notes">Sa ilang rehiyon</span></td>
+                    </tr>
+                    <tr class="country-row" data-country="Tunisia" data-category="muslim">
+                        <td><span class="country-name">Tunisia</span></td>
+                        <td><span class="category muslim-category">Muslim-Majority</span></td>
+                        <td><span class="notes">Limitado at kinakailangan ng pahintulot</span></td>
+                    </tr>
+                    <tr class="country-row" data-country="United Arab Emirates (UAE)" data-category="muslim">
+                        <td><span class="country-name">United Arab Emirates (UAE)</span></td>
+                        <td><span class="category muslim-category">Muslim-Majority</span></td>
+                        <td><span class="notes">Pinahihintulutan sa ilalim ng Sharia Law</span></td>
+                    </tr>
+                    <tr class="country-row" data-country="Yemen" data-category="muslim">
+                        <td><span class="country-name">Yemen</span></td>
+                        <td><span class="category muslim-category">Muslim-Majority</span></td>
+                        <td><span class="notes">Pinahihintulutan sa ilalim ng Sharia Law</span></td>
+                    </tr>
+
+                    <!-- Other Countries -->
+                    <tr class="country-row" data-country="South Africa" data-category="other">
+                        <td><span class="country-name">South Africa</span></td>
+                        <td><span class="category other-category">Iba Pang Bansa</span></td>
+                        <td><span class="notes">Pinahihintulutan sa ilalim ng customary/traditional law</span></td>
+                    </tr>
+                    <tr class="country-row" data-country="India" data-category="other">
+                        <td><span class="country-name">India</span></td>
+                        <td><span class="category other-category">Iba Pang Bansa</span></td>
+                        <td><span class="notes">Pinahihintulutan lamang sa ilalim ng Hindu/Muslim personal law para sa Muslim</span></td>
+                    </tr>
+                    <tr class="country-row" data-country="Indonesia" data-category="other">
+                        <td><span class="country-name">Indonesia</span></td>
+                        <td><span class="category other-category">Iba Pang Bansa</span></td>
+                        <td><span class="notes">Pinahihintulutan sa ilalim ng Islamic law sa ilang probinsiya, pero limitado</span></td>
+                    </tr>
+                    <tr class="country-row" data-country="Singapore" data-category="other">
+                        <td><span class="country-name">Singapore</span></td>
+                        <td><span class="category other-category">Iba Pang Bansa</span></td>
+                        <td><span class="notes">Pinahihintulutan lamang sa ilalim ng Islamic law para sa Muslim</span></td>
+                    </tr>
+
+                    <!-- Additional Countries -->
+                    <tr class="country-row" data-country="Ethiopia" data-category="other">
+                        <td><span class="country-name">Ethiopia</span></td>
+                        <td><span class="category other-category">Iba Pang Bansa</span></td>
+                        <td><span class="notes">Permitted under customary law in some regions; regulated by the 2000 Family Code for Muslims</span></td>
+                    </tr>
+                    <tr class="country-row" data-country="Eritrea" data-category="other">
+                        <td><span class="country-name">Eritrea</span></td>
+                        <td><span class="category other-category">Iba Pang Bansa</span></td>
+                        <td><span class="notes">Allowed in some ethnic/religious communities under customary law</span></td>
+                    </tr>
+                    <tr class="country-row" data-country="South Sudan" data-category="other">
+                        <td><span class="country-name">South Sudan</span></td>
+                        <td><span class="category other-category">Iba Pang Bansa</span></td>
+                        <td><span class="notes">Permitted under customary law in rural areas</span></td>
+                    </tr>
+                    <tr class="country-row" data-country="Burkina Faso" data-category="other">
+                        <td><span class="country-name">Burkina Faso</span></td>
+                        <td><span class="category other-category">Iba Pang Bansa</span></td>
+                        <td><span class="notes">Explicitly allowed under customary law; recognized in civil code</span></td>
+                    </tr>
+                    <tr class="country-row" data-country="Benin" data-category="other">
+                        <td><span class="country-name">Benin</span></td>
+                        <td><span class="category other-category">Iba Pang Bansa</span></td>
+                        <td><span class="notes">Technically prohibited nationally, but widely practiced in rural areas under customary law; no strict enforcement</span></td>
+                    </tr>
+                    <tr class="country-row" data-country="Liberia" data-category="other">
+                        <td><span class="country-name">Liberia</span></td>
+                        <td><span class="category other-category">Iba Pang Bansa</span></td>
+                        <td><span class="notes">Not legally codified, but common in rural communities under traditional practices</span></td>
+                    </tr>
+                    <tr class="country-row" data-country="Sierra Leone" data-category="other">
+                        <td><span class="country-name">Sierra Leone</span></td>
+                        <td><span class="category other-category">Iba Pang Bansa</span></td>
+                        <td><span class="notes">Permitted under customary law in some ethnic groups</span></td>
+                    </tr>
+                    <tr class="country-row" data-country="Ghana" data-category="other">
+                        <td><span class="country-name">Ghana</span></td>
+                        <td><span class="category other-category">Iba Pang Bansa</span></td>
+                        <td><span class="notes">Limited allowance under customary law in northern regions; requires court approval</span></td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+
+        <footer>
+            <p>Impormasyon tungkol sa mga bansa kung saan pinahihintulutan ang poligamiya ay nakabatay sa batas at tradisyonal na kaugalian.</p>
+            <p>Ang aktwal na praktis ay nag-iiba sa bawat rehiyon at grupo etniko.</p>
+        </footer>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            const rows = document.querySelectorAll('.country-row');
+            const searchInput = document.getElementById('searchInput');
+            const filterButtons = document.querySelectorAll('.filter-btn');
+
+            // Voice synthesis setup
+            const synth = window.speechSynthesis;
+
+            // Filter buttons functionality
+            filterButtons.forEach(button => {
+                button.addEventListener('click', () => {
+                    filterButtons.forEach(btn => btn.classList.remove('active'));
+                    button.classList.add('active');
+                    
+                    const filter = button.dataset.filter;
+                    filterRows(filter);
+                });
+            });
+
+            // Search functionality
+            searchInput.addEventListener('keyup', (e) => {
+                const searchTerm = e.target.value.toLowerCase();
+                filterRowsBySearch(searchTerm);
+            });
+
+            // Row click functionality
+            rows.forEach(row => {
+                row.addEventListener('click', () => {
+                    const countryName = row.querySelector('.country-name').textContent;
+                    const imageContainer = row.querySelector('.image-container');
+                    
+                    // Remove existing image container if any
+                    if (row.nextElementSibling && row.nextElementSibling.classList.contains('image-container')) {
+                        row.nextElementSibling.remove();
+                    }
+                    
+                    // Create new image container
+                    if (!imageContainer) {
+                        const newImageContainer = document.createElement('tr');
+                        newImageContainer.className = 'image-container';
+                        newImageContainer.innerHTML = `
+                            <td colspan="3">
+                                <img src="https://picsum.photos/seed/${countryName}/150/100.jpg" 
+                                     alt="${countryName} flag" 
+                                     class="country-image">
+                            </td>
+                        `;
+                        row.parentNode.insertBefore(newImageContainer, row.nextSibling);
+                        
+                        // Apply visual effects
+                        setTimeout(() => {
+                            const img = newImageContainer.querySelector('.country-image');
+                            img.classList.add('glow-effect');
+                            
+                            // Change text color repeatedly
+                            const countryNameElement = row.querySelector('.country-name');
+                            countryNameElement.classList.add('color-change');
+                            
+                            // Speak the country name
+                            speakCountryName(countryName);
+                        }, 500);
+                    } else {
+                        // If already showing image, remove it
+                        imageContainer.remove();
+                        const countryNameElement = row.querySelector('.country-name');
+                        countryNameElement.classList.remove('color-change');
+                    }
+                });
+            });
+
+            // Function to filter rows by category
+            function filterRows(category) {
+                rows.forEach(row => {
+                    if (category === 'all' || row.dataset.category === category) {
+                        row.style.display = '';
+                    } else {
+                        row.style.display = 'none';
+                    }
+                });
+            }
+
+            // Function to filter rows by search term
+            function filterRowsBySearch(term) {
+                rows.forEach(row => {
+                    const countryName = row.querySelector('.country-name').textContent.toLowerCase();
+                    if (countryName.includes(term)) {
+                        row.style.display = '';
+                    } else {
+                        row.style.display = 'none';
+                    }
+                });
+            }
+
+            // Function to speak country name
+            function speakCountryName(name) {
+                if (synth) {
+                    const utterance = new SpeechSynthesisUtterance(`Ang ${name}`);
+                    utterance.lang = 'tl-PH'; // Tagalog language
+                    utterance.rate = 0.8;
+                    utterance.pitch = 1.2;
+                    synth.speak(utterance);
+                }
+            }
+        });
+    </script>
+</body>
+</html>
